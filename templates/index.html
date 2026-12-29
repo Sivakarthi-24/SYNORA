@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SYNORA - Isolated ISL Sign Prototype</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>SYNORA</h1>
+    <p class="subtitle">
+      Isolated Indian Sign Language (ISL) Recognition Prototype — <strong>NOT full ISL sentence translation</strong>.
+    </p>
+  </header>
+
+  <main class="container">
+    {% if unverified_count > 0 %}
+    <div class="alert-banner" role="alert">
+      <strong>[UNVERIFIED VOCABULARY WARNING]</strong>
+      {{ unverified_count }} sign(s) in <code>config/vocabulary.json</code> have
+      <code>"verified": false</code>. Verify signs using the ISLRTC ISL dictionary
+      and a qualified ISL signer before treating any label as valid.
+    </div>
+    {% endif %}
+
+    <!-- Accessible two-tab navigation -->
+    <div class="tablist" role="tablist" aria-label="SYNORA Modes">
+      <button
+        id="tab-sign-to-text"
+        class="tab-btn active"
+        role="tab"
+        aria-selected="true"
+        aria-controls="panel-sign-to-text"
+        tabindex="0"
+        type="button"
+      >
+        Sign to Text/Speech
+      </button>
+      <button
+        id="tab-text-to-sign"
+        class="tab-btn"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panel-text-to-sign"
+        tabindex="-1"
+        type="button"
+      >
+        Text to Sign
+      </button>
+    </div>
+
+    <!-- Tab 1: Sign to Text/Speech -->
+    <section
+      id="panel-sign-to-text"
+      class="tab-panel"
+      role="tabpanel"
+      aria-labelledby="tab-sign-to-text"
+    >
+      <h2>Sign to Text / Speech (Isolated Signs)</h2>
+
+      <div class="controls-row">
+        <button id="btn-start" class="action-btn primary" type="button">
+          Start Camera
+        </button>
+        <button id="btn-stop" class="action-btn secondary" type="button">
+          Stop Camera
+        </button>
+        <span id="stream-badge" class="status-badge">[STOPPED]</span>
+      </div>
+
+      <div class="video-box">
+        <img
+          id="video-feed"
+          src=""
+          alt="Local webcam preview with hand landmarks"
+        />
+        <p id="video-placeholder" class="placeholder-text">
+          Camera is stopped. Select <strong>Start Camera</strong> to begin local processing.
+        </p>
+      </div>
+
+      <div class="info-grid" aria-live="polite">
+        <div class="info-card">
+          <h3>Current Prediction</h3>
+          <p id="prediction-text" class="big-value">unknown / no sign</p>
+          <p id="confidence-text" class="meta-text">Confidence: 0% | Hands: 0/2 | FPS: 0.0</p>
+        </div>
+        <div class="info-card">
+          <h3>Audio Captions (All Spoken Output)</h3>
+          <p id="caption-text" class="big-value">No audio spoken yet.</p>
+          <p id="voice-text" class="meta-text">Voice mode: Not started</p>
+        </div>
+      </div>
+
+      <p id="status-message" class="status-line" aria-live="polite">
+        Status: Camera stopped. Press Start Camera to begin.
+      </p>
+    </section>
+
+    <!-- Tab 2: Text to Sign -->
+    <section
+      id="panel-text-to-sign"
+      class="tab-panel"
+      role="tabpanel"
+      aria-labelledby="tab-text-to-sign"
+      hidden
+    >
+      <h2>Text to Sign (Word Lookup)</h2>
+
+      <div class="note-box">
+        <strong>[IMPORTANT NOTE]</strong> {{ lookup_disclaimer }}
+      </div>
+
+      <form id="lookup-form" class="lookup-form">
+        <label for="lookup-input">Type a word or phrase to look up:</label>
+        <div class="lookup-row">
+          <input
+            id="lookup-input"
+            name="text"
+            type="text"
+            placeholder="Example: SIGN_01 hello SIGN_11"
+            autocomplete="off"
+          />
+          <button class="action-btn primary" type="submit">Look Up</button>
+        </div>
+      </form>
+
+      <div id="lookup-results" class="results-list" aria-live="polite">
+        <p class="meta-text">Enter words above and press <strong>Look Up</strong>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      <strong>[PRIVACY NOTICE]</strong> SYNORA runs strictly on <code>localhost (127.0.0.1)</code>.
+      Webcam frames, hand landmarks, and speech are processed locally on your laptop CPU.
+      No video, images, or audio are sent to any cloud server or paid API.
+    </p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
