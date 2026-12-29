@@ -1,0 +1,125 @@
+{
+  "description": "SYNORA isolated-sign vocabulary. Replace these placeholder entries using the ISLRTC ISL dictionary and verify every sign with a qualified ISL signer before treating any output as valid. This is isolated-sign recognition, not full ISL sentence translation.",
+  "signs": [
+    {
+      "label": "SIGN_01",
+      "display_name": "SIGN_01 (placeholder)",
+      "type": "static",
+      "verified": false,
+      "reference_media": "",
+      "notes": "Unverified placeholder. Replace using ISLRTC ISL dictionary + qualified ISL signer."
+    },
+    {
+      "label": "SIGN_02",
+      "display_name": "SIGN_02 (placeholder)",
+      "type": "static",
+      "verified": false,
+      "reference_media": "",
+      "notes": "Unverified placeholder. Replace using ISLRTC ISL dictionary + qualified ISL signer."
+    },
+    {
+      "label": "SIGN_03",
+      "display_name": "SIGN_03 (placeholder)",
+      "type": "static",
+      "verified": false,
+      "reference_media": "",
+      "notes": "Unverified placeholder. Replace using ISLRTC ISL dictionary + qualified ISL signer."
+    },
+    {
+      "label": "SIGN_04",
+      "display_name": "SIGN_04 (placeholder)",
+      "type": "static",
+      "verified": false,
+      "reference_media": "",
+      "notes": "Unverified placeholder. Replace using ISLRTC ISL dictionary + qualified ISL signer."
+    },
+    {
+      "label": "SIGN_05",
+      "display_name": "SIGN_05 (placeholder)",
+      "type": "static",
+      "verified": false,
+      "reference_media": "",
+      "notes": "Unverified placeholder. Replace using ISLRTC ISL dictionary + qualified ISL signer."
+    },
+    {
+      "label": "SIGN_06",
+      "display_name": "SIGN_06 (placeholder)",
+      "type": "static",
+      "verified": false,
+      "reference_media": "",
+      "notes": "Unverified placeholder. Replace using ISLRTC ISL dictionary + qualified ISL signer."
+    },
+    {
+      "label": "SIGN_07",
+      "display_name": "SIGN_07 (placeholder)",
+      "type": "static",
+      "verified": false,
+      "reference_media": "",
+      "notes": "Unverified placeholder. Replace using ISLRTC ISL dictionary + qualified ISL signer."
+    },
+    {
+      "label": "SIGN_08",
+      "display_name": "SIGN_08 (placeholder)",
+      "type": "static",
+      "verified": false,
+      "reference_media": "",
+      "notes": "Unverified placeholder. Replace using ISLRTC ISL dictionary + qualified ISL signer."
+    },
+    {
+      "label": "SIGN_09",
+      "display_name": "SIGN_09 (placeholder)",
+      "type": "static",
+      "verified": false,
+      "reference_media": "",
+      "notes": "Unverified placeholder. Replace using ISLRTC ISL dictionary + qualified ISL signer."
+    },
+    {
+      "label": "SIGN_10",
+      "display_name": "SIGN_10 (placeholder)",
+      "type": "static",
+      "verified": false,
+      "reference_media": "",
+      "notes": "Unverified placeholder. Replace using ISLRTC ISL dictionary + qualified ISL signer."
+    },
+    {
+      "label": "SIGN_11",
+      "display_name": "SIGN_11 (placeholder)",
+      "type": "dynamic",
+      "verified": false,
+      "reference_media": "",
+      "notes": "Unverified placeholder. Replace using ISLRTC ISL dictionary + qualified ISL signer."
+    },
+    {
+      "label": "SIGN_12",
+      "display_name": "SIGN_12 (placeholder)",
+      "type": "dynamic",
+      "verified": false,
+      "reference_media": "",
+      "notes": "Unverified placeholder. Replace using ISLRTC ISL dictionary + qualified ISL signer."
+    },
+    {
+      "label": "SIGN_13",
+      "display_name": "SIGN_13 (placeholder)",
+      "type": "dynamic",
+      "verified": false,
+      "reference_media": "",
+      "notes": "Unverified placeholder. Replace using ISLRTC ISL dictionary + qualified ISL signer."
+    },
+    {
+      "label": "SIGN_14",
+      "display_name": "SIGN_14 (placeholder)",
+      "type": "dynamic",
+      "verified": false,
+      "reference_media": "",
+      "notes": "Unverified placeholder. Replace using ISLRTC ISL dictionary + qualified ISL signer."
+    },
+    {
+      "label": "SIGN_15",
+      "display_name": "SIGN_15 (placeholder)",
+      "type": "dynamic",
+      "verified": false,
+      "reference_media": "",
+      "notes": "Unverified placeholder. Replace using ISLRTC ISL dictionary + qualified ISL signer."
+    }
+  ]
+}
