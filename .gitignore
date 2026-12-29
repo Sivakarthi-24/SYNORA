@@ -1,0 +1,18 @@
+# Python virtual environment (do not commit to Git)
+venv/
+.venv/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Collected landmark data and trained models (generated locally)
+data/raw/*.csv
+models/*.joblib
+
+# Editor / OS temporary files
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

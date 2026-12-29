@@ -1,0 +1,23 @@
+# SYNORA - Pinned dependencies for Python 3.10-3.12 (tested on Python 3.12, Windows, CPU-only)
+# Check compatibility with: pip install -r requirements.txt
+
+# Computer vision and hand landmark detection
+opencv-python==4.10.0.84
+mediapipe==0.10.21
+
+# Numerical data and tables (numpy 1.26.x matches mediapipe 0.10.21)
+numpy==1.26.4
+pandas==2.2.3
+
+# Machine learning and model saving
+scikit-learn==1.5.2
+joblib==1.4.2
+
+# Plots (used in Stage 4 to save confusion matrix images)
+matplotlib==3.9.2
+
+# Offline text-to-speech (no cloud or paid APIs)
+pyttsx3==2.98
+
+# Local web interface (used in Stage 7)
+Flask==3.0.3
