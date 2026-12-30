@@ -57,6 +57,8 @@ class LiveSessionState:
 
     def __init__(self):
         self.lock = threading.Lock()
+        self.stream_lock = threading.Lock()
+        self.stream_generation = 0
         self.streaming = False
         self.camera_index = 0
         self.prediction = UNKNOWN_LABEL
@@ -139,36 +141,50 @@ def make_message_frame(line1, line2=""):
 
 def generate_video_stream():
     """Yield live webcam frames as an MJPEG stream (local CPU only)."""
-    display_map, _ = load_vocab_info()
-    artifact = load_trained_model()
-    predictor = SignPredictor(artifact) if artifact is not None else None
-    speaker = state.ensure_speaker()
-
-    cap = open_camera(state.camera_index)
-    if cap is None:
-        msg = f"Could not open camera index {state.camera_index}."
-        with state.lock:
-            state.streaming = False
-            state.status_message = msg + " Close other camera apps and retry."
-        jpg = make_message_frame(msg, "Close Zoom/Teams/Camera app and retry.")
+    # Only one camera stream may run at a time. A second Start request must
+    # not open the camera again or reset state.streaming for the live stream.
+    if not state.stream_lock.acquire(timeout=1.5):
+        jpg = make_message_frame(
+            "Camera stream already active",
+            "Stop the current stream before starting again.",
+        )
         yield (b"--frame\r\nContent-Type: image/jpeg\r\n\r\n" + jpg + b"\r\n")
         return
 
     with state.lock:
-        state.model_loaded = predictor is not None
-        state.model_name = predictor.model_name if predictor else "None (landmark preview)"
-        state.status_message = (
-            "Camera active — live isolated-sign recognition."
-            if predictor
-            else "Camera active — no trained model yet (landmark preview only)."
-        )
+        generation = state.stream_generation
 
-    prev_time = time.time()
+    cap = None
     try:
+        display_map, _ = load_vocab_info()
+        artifact = load_trained_model()
+        predictor = SignPredictor(artifact) if artifact is not None else None
+        speaker = state.ensure_speaker()
+
+        cap = open_camera(state.camera_index)
+        if cap is None:
+            msg = f"Could not open camera index {state.camera_index}."
+            with state.lock:
+                state.streaming = False
+                state.status_message = msg + " Close other camera apps and retry."
+            jpg = make_message_frame(msg, "Close Zoom/Teams/Camera app and retry.")
+            yield (b"--frame\r\nContent-Type: image/jpeg\r\n\r\n" + jpg + b"\r\n")
+            return
+
+        with state.lock:
+            state.model_loaded = predictor is not None
+            state.model_name = predictor.model_name if predictor else "None (landmark preview)"
+            state.status_message = (
+                "Camera active — live isolated-sign recognition."
+                if predictor
+                else "Camera active — no trained model yet (landmark preview only)."
+            )
+
+        prev_time = time.time()
         with create_hand_detector() as hands:
             while True:
                 with state.lock:
-                    if not state.streaming:
+                    if not state.streaming or state.stream_generation != generation:
                         break
 
                 success, frame = cap.read()
@@ -215,11 +231,17 @@ def generate_video_stream():
                     + b"\r\n"
                 )
     finally:
-        cap.release()
+        if cap is not None:
+            cap.release()
         with state.lock:
-            state.streaming = False
-            state.fps = 0.0
-            state.hand_count = 0
+            # A newer Start may already own the session; never clear its state.
+            if state.stream_generation == generation:
+                state.streaming = False
+                state.fps = 0.0
+                state.hand_count = 0
+                if state.status_message.startswith(("Camera active", "Starting")):
+                    state.status_message = "Camera stopped. Press Start Camera to begin."
+        state.stream_lock.release()
 
 
 @app.route("/")
@@ -237,8 +259,10 @@ def index():
 def api_start():
     """Start the local webcam recognition stream."""
     with state.lock:
-        state.streaming = True
-        state.status_message = "Starting local webcam stream..."
+        if not state.streaming:
+            state.stream_generation += 1
+            state.streaming = True
+            state.status_message = "Starting local webcam stream..."
     return jsonify(state.to_dict())
 
 
@@ -273,8 +297,14 @@ def video_feed():
 @app.route("/api/lookup", methods=["POST"])
 def api_lookup():
     """Look up words strictly inside config/vocabulary.json."""
-    payload = request.get_json(silent=True) or {}
-    text = str(payload.get("text", ""))
+    payload = request.get_json(silent=True)
+    if not isinstance(payload, dict):
+        return jsonify({"error": "Request body must be a JSON object."}), 400
+
+    text = payload.get("text", "")
+    if not isinstance(text, str):
+        return jsonify({"error": "'text' must be a string."}), 400
+
     result = lookup_phrase(text)
     return jsonify(result)
 

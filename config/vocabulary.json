@@ -1,125 +1,141 @@
 {
-  "description": "SYNORA isolated-sign vocabulary. Replace these placeholder entries using the ISLRTC ISL dictionary and verify every sign with a qualified ISL signer before treating any output as valid. This is isolated-sign recognition, not full ISL sentence translation.",
+  "description": "SYNORA isolated-sign vocabulary. Verify every candidate sign against the ISLRTC ISL dictionary and with a qualified ISL signer before treating any output as valid. This is isolated-sign recognition, not full ISL sentence translation.",
   "signs": [
     {
-      "label": "SIGN_01",
-      "display_name": "SIGN_01 (placeholder)",
+      "label": "HELLO",
+      "display_name": "Hello",
       "type": "static",
       "verified": false,
       "reference_media": "",
-      "notes": "Unverified placeholder. Replace using ISLRTC ISL dictionary + qualified ISL signer."
+      "notes": "Candidate from the user-selected ISLRTC dictionary entry. Confirm the sign form and static classification with a qualified ISL signer before use."
     },
     {
-      "label": "SIGN_02",
-      "display_name": "SIGN_02 (placeholder)",
+      "label": "OPEN_HAND",
+      "display_name": "Hi/Hello",
       "type": "static",
       "verified": false,
       "reference_media": "",
-      "notes": "Unverified placeholder. Replace using ISLRTC ISL dictionary + qualified ISL signer."
+      "notes": "Open hand gesture showing Hi/Hello. Confirm sign form with a qualified ISL signer before use."
     },
     {
-      "label": "SIGN_03",
-      "display_name": "SIGN_03 (placeholder)",
+      "label": "TYPING",
+      "display_name": "Typing",
       "type": "static",
       "verified": false,
       "reference_media": "",
-      "notes": "Unverified placeholder. Replace using ISLRTC ISL dictionary + qualified ISL signer."
+      "notes": "Typing gesture. Confirm sign form with a qualified ISL signer before use."
     },
     {
-      "label": "SIGN_04",
-      "display_name": "SIGN_04 (placeholder)",
+      "label": "WATER",
+      "display_name": "Water",
       "type": "static",
       "verified": false,
       "reference_media": "",
-      "notes": "Unverified placeholder. Replace using ISLRTC ISL dictionary + qualified ISL signer."
+      "notes": "Candidate from the user-selected ISLRTC dictionary entry. Confirm the sign form and static classification with a qualified ISL signer before use."
     },
     {
-      "label": "SIGN_05",
-      "display_name": "SIGN_05 (placeholder)",
+      "label": "YOU",
+      "display_name": "You",
       "type": "static",
       "verified": false,
       "reference_media": "",
-      "notes": "Unverified placeholder. Replace using ISLRTC ISL dictionary + qualified ISL signer."
+      "notes": "Candidate from the user-selected ISLRTC dictionary entry. Confirm the sign form and static classification with a qualified ISL signer before use."
     },
     {
-      "label": "SIGN_06",
-      "display_name": "SIGN_06 (placeholder)",
+      "label": "ME",
+      "display_name": "Me",
       "type": "static",
       "verified": false,
       "reference_media": "",
-      "notes": "Unverified placeholder. Replace using ISLRTC ISL dictionary + qualified ISL signer."
+      "notes": "Candidate from the user-selected ISLRTC dictionary entry. Confirm the sign form and static classification with a qualified ISL signer before use."
     },
     {
-      "label": "SIGN_07",
-      "display_name": "SIGN_07 (placeholder)",
+      "label": "FOOD",
+      "display_name": "Food",
       "type": "static",
       "verified": false,
       "reference_media": "",
-      "notes": "Unverified placeholder. Replace using ISLRTC ISL dictionary + qualified ISL signer."
+      "notes": "Candidate from the user-selected ISLRTC dictionary entry. Confirm the sign form and static classification with a qualified ISL signer before use."
     },
     {
-      "label": "SIGN_08",
-      "display_name": "SIGN_08 (placeholder)",
+      "label": "GO",
+      "display_name": "Go",
       "type": "static",
       "verified": false,
       "reference_media": "",
-      "notes": "Unverified placeholder. Replace using ISLRTC ISL dictionary + qualified ISL signer."
+      "notes": "User-selected candidate label. Confirm the ISL sign form and static classification with a qualified ISL signer before use."
     },
     {
-      "label": "SIGN_09",
-      "display_name": "SIGN_09 (placeholder)",
+      "label": "YES",
+      "display_name": "Yes",
       "type": "static",
       "verified": false,
       "reference_media": "",
-      "notes": "Unverified placeholder. Replace using ISLRTC ISL dictionary + qualified ISL signer."
+      "notes": "User-selected candidate label. Confirm the ISL sign form and static classification with a qualified ISL signer before use."
     },
     {
-      "label": "SIGN_10",
-      "display_name": "SIGN_10 (placeholder)",
+      "label": "COME",
+      "display_name": "Come",
       "type": "static",
       "verified": false,
       "reference_media": "",
-      "notes": "Unverified placeholder. Replace using ISLRTC ISL dictionary + qualified ISL signer."
+      "notes": "User-selected candidate label. Confirm the ISL sign form and static classification with a qualified ISL signer before use."
     },
     {
-      "label": "SIGN_11",
-      "display_name": "SIGN_11 (placeholder)",
+      "label": "NO",
+      "display_name": "No",
+      "type": "static",
+      "verified": false,
+      "reference_media": "",
+      "notes": "User-selected candidate label. Confirm the ISL sign form and static classification with a qualified ISL signer before use."
+    },
+    {
+      "label": "WAIT",
+      "display_name": "Wait",
+      "type": "static",
+      "verified": false,
+      "reference_media": "",
+      "notes": "User-selected candidate label. Confirm the ISL sign form and static classification with a qualified ISL signer before use."
+    },
+    {
+      "label": "THANK_YOU",
+      "display_name": "Thank you",
       "type": "dynamic",
       "verified": false,
       "reference_media": "",
-      "notes": "Unverified placeholder. Replace using ISLRTC ISL dictionary + qualified ISL signer."
+      "notes": "Candidate label. Confirm the ISL sign form and dynamic classification with a qualified ISL signer before use."
     },
     {
-      "label": "SIGN_12",
-      "display_name": "SIGN_12 (placeholder)",
+      "label": "PLEASE",
+      "display_name": "Please",
       "type": "dynamic",
       "verified": false,
       "reference_media": "",
-      "notes": "Unverified placeholder. Replace using ISLRTC ISL dictionary + qualified ISL signer."
+      "notes": "Candidate label. Confirm the ISL sign form and dynamic classification with a qualified ISL signer before use."
     },
     {
-      "label": "SIGN_13",
-      "display_name": "SIGN_13 (placeholder)",
+      "label": "SORRY",
+      "display_name": "Sorry",
       "type": "dynamic",
       "verified": false,
       "reference_media": "",
-      "notes": "Unverified placeholder. Replace using ISLRTC ISL dictionary + qualified ISL signer."
+      "notes": "Candidate label. Confirm the ISL sign form and dynamic classification with a qualified ISL signer before use."
     },
     {
-      "label": "SIGN_14",
-      "display_name": "SIGN_14 (placeholder)",
+      "label": "GOODBYE",
+      "display_name": "Goodbye",
       "type": "dynamic",
       "verified": false,
       "reference_media": "",
-      "notes": "Unverified placeholder. Replace using ISLRTC ISL dictionary + qualified ISL signer."
+      "notes": "Candidate label. Confirm the ISL sign form and dynamic classification with a qualified ISL signer before use."
     },
     {
-      "label": "SIGN_15",
-      "display_name": "SIGN_15 (placeholder)",
+      "label": "HELP",
+      "display_name": "Help",
       "type": "dynamic",
       "verified": false,
       "reference_media": "",
-      "notes": "Unverified placeholder. Replace using ISLRTC ISL dictionary + qualified ISL signer."
+      "notes": "Candidate label. Confirm the ISL sign form and dynamic classification with a qualified ISL signer before use."
     }
   ]
 }

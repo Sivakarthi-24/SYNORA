@@ -1,0 +1,43 @@
+SYNORA - Honest Signer-Independent Evaluation Report
+====================================================
+Scope: Isolated-sign recognition (NOT full ISL sentence translation).
+Split method: Leave-One-Signer-Out (Group split by signer_id)
+Signers evaluated (3): 01, 02, 03
+Total static frames evaluated: 860
+Best baseline model (by mean macro-F1): KNN
+
+Model comparison across unseen signers:
+---------------------------------------
+- RandomForest: accuracy mean=0.775 (std=0.043, min=0.715, max=0.812) | macro-F1 mean=0.719 (std=0.044)
+- SVM: accuracy mean=0.756 (std=0.027, min=0.727, max=0.792) | macro-F1 mean=0.698 (std=0.013)
+- KNN: accuracy mean=0.782 (std=0.028, min=0.758, max=0.821) | macro-F1 mean=0.734 (std=0.039)
+
+Per-signer breakdown (KNN):
+----------------------------------
+- Held-out signer 01: frames=260, accuracy=0.765, macro-F1=0.724
+- Held-out signer 02: frames=240, accuracy=0.821, macro-F1=0.787
+- Held-out signer 03: frames=360, accuracy=0.758, macro-F1=0.692
+
+Per-class precision / recall / F1 (KNN, out-of-fold):
+------------------------------------------------------------
+              precision    recall  f1-score   support
+
+        COME       0.70      0.71      0.70        80
+        FOOD       0.58      0.58      0.58        60
+          GO       0.83      0.84      0.83        80
+       HELLO       0.88      1.00      0.94        60
+          ME       0.74      1.00      0.85        60
+          NO       1.00      1.00      1.00        80
+   OPEN_HAND       0.68      0.67      0.67        60
+      TYPING       0.22      0.10      0.14        60
+        WAIT       1.00      1.00      1.00        80
+       WATER       0.67      0.67      0.67        60
+         YES       1.00      0.88      0.93        80
+         YOU       0.66      0.74      0.70       100
+
+    accuracy                           0.78       860
+   macro avg       0.75      0.77      0.75       860
+weighted avg       0.76      0.78      0.77       860
+
+Note: Training accuracy is intentionally NOT reported as real accuracy.
+Only out-of-fold predictions on unseen signers are shown above.

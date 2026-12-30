@@ -106,6 +106,9 @@ def ask_signer_and_consent():
         print("Error: Please use only letters, numbers, '-' or '_' in the signer ID.")
         return None
 
+    # Normalize so S01 and s01 cannot be counted as two different signers.
+    signer_id = signer_id.upper()
+
     print("\nConsent check:")
     print(f"Signer '{signer_id}', do you agree to record anonymous hand landmark")
     print("numbers locally on this laptop for the SYNORA student prototype?")
@@ -118,9 +121,9 @@ def ask_signer_and_consent():
 
 
 def ensure_csv_exists(csv_path):
-    """Create data/raw/<signer_id>.csv with headers if it does not exist yet."""
+    """Create data/raw/<signer_id>.csv with headers if missing or empty."""
     os.makedirs(os.path.dirname(csv_path), exist_ok=True)
-    if not os.path.exists(csv_path):
+    if not os.path.exists(csv_path) or os.path.getsize(csv_path) == 0:
         with open(csv_path, "w", newline="", encoding="utf-8") as file:
             writer = csv.writer(file)
             writer.writerow(CSV_HEADER)
@@ -153,9 +156,9 @@ def load_sample_counts(raw_dir=RAW_DATA_DIR):
             with open(csv_path, "r", newline="", encoding="utf-8") as file:
                 reader = csv.DictReader(file)
                 for row in reader:
-                    signer = row.get("signer_id", "")
-                    label = row.get("label", "")
-                    sign_type = row.get("sign_type", "static")
+                    signer = (row.get("signer_id", "") or "").strip().upper()
+                    label = (row.get("label", "") or "").strip()
+                    sign_type = (row.get("sign_type", "static") or "static").strip().lower()
                     seq_id = row.get("sequence_id", "")
 
                     if not signer or not label:
@@ -180,7 +183,7 @@ def load_sample_counts(raw_dir=RAW_DATA_DIR):
                         suffix = seq_id.split("_")[-1]
                         if suffix.isdigit():
                             max_seq_num = max(max_seq_num, int(suffix))
-        except OSError as error:
+        except (OSError, UnicodeDecodeError, csv.Error) as error:
             print(f"Warning: Could not read {filename}: {error}")
 
     return signer_totals, sign_totals, signer_sign_totals, max_seq_num + 1

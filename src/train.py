@@ -100,8 +100,11 @@ def load_landmark_data(raw_dir=RAW_DATA_DIR):
     frames = []
     for path in csv_files:
         try:
-            df = pd.read_csv(path)
-        except OSError as error:
+            df = pd.read_csv(
+                path,
+                dtype={"signer_id": str, "label": str, "sign_type": str},
+            )
+        except (OSError, UnicodeDecodeError, pd.errors.EmptyDataError, pd.errors.ParserError) as error:
             print(f"Warning: Could not read {path}: {error}")
             continue
 
@@ -110,13 +113,27 @@ def load_landmark_data(raw_dir=RAW_DATA_DIR):
             print(f"Warning: Skipping {os.path.basename(path)} (missing columns: {missing[:5]})")
             continue
 
+        if df.empty:
+            print(f"Skipping empty CSV (no recorded rows): {os.path.basename(path)}")
+            continue
+
         frames.append(df)
 
     if not frames:
-        print("Error: No valid landmark CSV files could be loaded.")
+        print("Error: No valid landmark CSV files with recorded rows could be loaded.")
         return None, None, None
 
     data = pd.concat(frames, ignore_index=True)
+
+    # Keep metadata as clean text: zero-padded IDs like "01" must not become
+    # integers, and signer IDs must match case-insensitively (S01 == s01).
+    data["signer_id"] = data["signer_id"].fillna("").astype(str).str.strip().str.upper()
+    data["label"] = data["label"].fillna("").astype(str).str.strip()
+    data["sign_type"] = data["sign_type"].fillna("").astype(str).str.strip().str.lower()
+    data = data[(data["signer_id"] != "") & (data["label"] != "")].copy()
+    if data.empty:
+        print("Error: No landmark rows with a signer_id and label were found.")
+        return None, None, None
 
     # Note: Baseline single-frame classifiers (RF, SVM, KNN) use static signs.
     dynamic_count = int((data["sign_type"] == "dynamic").sum())
@@ -126,17 +143,27 @@ def load_landmark_data(raw_dir=RAW_DATA_DIR):
             "Stage 4 baseline models train on static single-frame signs only."
         )
     data = data[data["sign_type"] == "static"].copy()
+    if data.empty:
+        print("Error: No static landmark rows found (dynamic rows are not trained in Stage 4).")
+        return None, None, None
 
-    # Remove any rows containing NaN or infinity values.
-    data = data.replace([np.inf, -np.inf], np.nan).dropna(subset=REQUIRED_COLUMNS)
+    # Remove any rows with non-numeric, NaN, or infinite feature values.
+    features = data[FEATURE_COLUMNS].apply(pd.to_numeric, errors="coerce")
+    features = features.replace([np.inf, -np.inf], np.nan)
+    valid_rows = features.notna().all(axis=1)
+    dropped = int((~valid_rows).sum())
+    if dropped:
+        print(f"Warning: Skipping {dropped} row(s) with missing or invalid landmark values.")
+    data = data.loc[valid_rows].copy()
+    data[FEATURE_COLUMNS] = features.loc[valid_rows]
     if data.empty:
         print("Error: No valid static landmark rows found after cleaning.")
-        print("Record static signs (e.g. SIGN_01..SIGN_10) with: python src/collect_data.py")
+        print("Record the configured static signs from config/vocabulary.json with: python src/collect_data.py")
         return None, None, None
 
     X = data[FEATURE_COLUMNS].to_numpy(dtype=np.float32)
-    y = data["label"].astype(str).to_numpy()
-    groups = data["signer_id"].astype(str).to_numpy()
+    y = data["label"].to_numpy()
+    groups = data["signer_id"].to_numpy()
     return X, y, groups
 
 
@@ -161,6 +188,22 @@ def check_dataset_requirements(y, groups, min_signers=MIN_SIGNERS):
             "At least 2 different sign labels are required to train a classifier."
         )
         return False
+
+    # Every Leave-One-Signer-Out fold must leave at least 2 labels in training.
+    for held_out in unique_signers:
+        other_labels = sorted(set(y[groups != held_out].tolist()))
+        if len(other_labels) < 2:
+            print("\nWARNING: Training refused!")
+            print(
+                f"When signer '{held_out}' is held out, the remaining signers have "
+                f"only {len(other_labels)} sign label(s): {other_labels}. "
+                "Each evaluation fold needs at least 2 labels to train a classifier."
+            )
+            print(
+                "Record another distinct sign from the other signers using: "
+                "python src/collect_data.py"
+            )
+            return False
 
     return True
 
@@ -208,7 +251,9 @@ def evaluate_model_loso(model_name, model, X, y, groups, labels):
         y_pred = fold_model.predict(X_test)
 
         fold_acc = float(accuracy_score(y_test, y_pred))
-        fold_f1 = float(f1_score(y_test, y_pred, average="macro", zero_division=0))
+        fold_f1 = float(
+            f1_score(y_test, y_pred, average="macro", labels=labels, zero_division=0)
+        )
 
         all_true.extend(y_test.tolist())
         all_pred.extend(y_pred.tolist())

@@ -212,7 +212,7 @@ def print_lookup_results(response):
         )
 
     if not response["results"]:
-        print("No words entered. Try typing a label such as: SIGN_01 hello SIGN_11")
+        print("No words entered. Try typing: hello water you")
         return
 
     print("\nResults:")

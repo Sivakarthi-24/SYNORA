@@ -30,6 +30,7 @@ if SCRIPT_DIR not in sys.path:
 
 from landmarks import FEATURE_VECTOR_SIZE, VALUES_PER_HAND  # noqa: E402
 from predict_live import (  # noqa: E402
+    MODEL_PATH,
     UNKNOWN_LABEL,
     SignPredictor,
     load_trained_model,
@@ -50,8 +51,21 @@ HAND_CONNECTIONS = [
 ]
 
 
+def has_data_rows(csv_path):
+    """Return True if the CSV has at least one non-empty row after the header."""
+    try:
+        with open(csv_path, "r", encoding="utf-8") as file:
+            next(file, None)  # skip header
+            for line in file:
+                if line.strip():
+                    return True
+    except OSError:
+        return False
+    return False
+
+
 def choose_csv_path():
-    """Return the CSV path from CLI arg, or the first CSV found in data/raw/."""
+    """Return the CSV path from CLI arg, or the first non-empty CSV in data/raw/."""
     if len(sys.argv) >= 2:
         path = sys.argv[1]
         if os.path.isfile(path):
@@ -72,7 +86,14 @@ def choose_csv_path():
         print("Error: No landmark CSV files found in data/raw/.")
         print("Record a sample file first with: python src/collect_data.py")
         return None
-    return csv_files[0]
+
+    for path in csv_files:
+        if has_data_rows(path):
+            return path
+
+    print("Error: No landmark CSV files with recorded rows found in data/raw/.")
+    print("Record a sample file first with: python src/collect_data.py")
+    return None
 
 
 def draw_normalised_hand(canvas, values_63, center_xy, scale, label):
@@ -116,8 +137,11 @@ def draw_normalised_hand(canvas, values_63, center_xy, scale, label):
 def run_demo_replay(csv_path):
     """Replay recorded landmark rows on a dark high-contrast canvas."""
     try:
-        df = pd.read_csv(csv_path)
-    except OSError as error:
+        df = pd.read_csv(
+            csv_path,
+            dtype={"signer_id": str, "label": str, "sign_type": str},
+        )
+    except (OSError, pd.errors.EmptyDataError, pd.errors.ParserError) as error:
         print(f"Error: Could not read CSV '{csv_path}': {error}")
         return
 
@@ -130,8 +154,22 @@ def run_demo_replay(csv_path):
         print(f"Error: CSV file '{csv_path}' has no recorded rows.")
         return
 
+    features_df = df[FEATURE_COLUMNS].apply(pd.to_numeric, errors="coerce")
+    features_df = features_df.replace([np.inf, -np.inf], np.nan)
+    valid_rows = features_df.notna().all(axis=1)
+    skipped = int((~valid_rows).sum())
+    if skipped:
+        print(f"Warning: Skipping {skipped} row(s) with missing or invalid landmark values.")
+    df = df.loc[valid_rows].reset_index(drop=True)
+    if df.empty:
+        print(f"Error: CSV file '{csv_path}' has no rows with valid landmark values.")
+        return
+    df[FEATURE_COLUMNS] = features_df.loc[valid_rows].reset_index(drop=True)
+
     display_map, unverified_count = load_vocab_info()
-    artifact = load_trained_model()
+    # Preview mode without a trained model is expected, so do not print a
+    # "model not found" error message in that case.
+    artifact = load_trained_model() if os.path.exists(MODEL_PATH) else None
     predictor = SignPredictor(artifact) if artifact is not None else None
 
     window_name = "SYNORA - Stage 8 Fallback Demo Replay (p pause, q quit)"

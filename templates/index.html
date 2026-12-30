@@ -3,141 +3,169 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080d1b" />
   <title>SYNORA - Isolated ISL Sign Prototype</title>
+  <link rel="icon" href="data:," />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
 </head>
 <body>
   <header class="site-header">
-    <h1>SYNORA</h1>
-    <p class="subtitle">
-      Isolated Indian Sign Language (ISL) Recognition Prototype — <strong>NOT full ISL sentence translation</strong>.
-    </p>
+    <a class="brand" href="#" aria-label="SYNORA home">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <span>SYNORA</span>
+    </a>
+    <div class="local-badge"><span class="status-dot"></span> Private by design · Runs locally</div>
   </header>
 
   <main class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> ISOLATED ISL · LOCAL AI PROTOTYPE</p>
+        <h1 id="hero-title" class="hero-title">
+          <span class="title-line">Hands speak.</span>
+          <span class="title-line title-accent">We listen.</span>
+        </h1>
+        <p class="hero-description">
+          A thoughtful space for sign recognition, spoken captions, and a growing ISL word library.
+          One sign at a time, right here on your device.
+        </p>
+        <div class="hero-actions">
+          <button id="hero-start" class="action-btn primary" type="button">
+            <span>Start a live demo</span><span class="button-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button id="hero-lookup" class="text-action" type="button">Explore the word library <span aria-hidden="true">↓</span></button>
+        </div>
+        <p class="scope-note">Isolated-sign recognition only — not full ISL sentence translation.</p>
+      </div>
+
+      <div class="hero-scene" id="hero-scene" aria-hidden="true">
+        <div class="scene-orbit orbit-one"></div>
+        <div class="scene-orbit orbit-two"></div>
+        <div class="hero-card" id="hero-card">
+          <div class="hero-card-top"><span class="hero-card-label">SIGN IN FRAME</span><span class="hero-card-live"><i></i> READY</span></div>
+          <div class="gesture-art">
+            <div class="gesture-glow"></div>
+            <svg viewBox="0 0 180 190" role="presentation">
+              <path d="M66 158v-47c0-7 11-8 13-1l6 17V58c0-9 13-9 13 0v55-68c0-9 13-9 13 0v68-58c0-9 13-9 13 0v61-43c0-9 13-9 13 0v48c0 25-18 43-42 43h-3c-22 0-36-14-36-35v-25c0-8 10-10 14-3l11 18" />
+              <path class="gesture-spark" d="M43 69l-10-8m108-23 8-11M47 132l-14 3" />
+            </svg>
+          </div>
+          <div class="hero-card-bottom"><span>Recognition mode</span><strong>ISL · isolated signs</strong></div>
+          <div class="floating-caption"><span class="caption-wave">〰</span><span><small>CAPTION PREVIEW</small><strong>Hello there</strong></span></div>
+        </div>
+        <span class="scene-orbit-dot dot-one"></span><span class="scene-orbit-dot dot-two"></span>
+      </div>
+    </section>
+
+    <div class="feature-strip" aria-label="Prototype features">
+      <span><i class="feature-dot"></i> On-device processing</span>
+      <span><i class="feature-dot"></i> Offline speech</span>
+      <span><i class="feature-dot"></i> Editable vocabulary file</span>
+    </div>
+
     {% if unverified_count > 0 %}
-    <div class="alert-banner" role="alert">
-      <strong>[UNVERIFIED VOCABULARY WARNING]</strong>
-      {{ unverified_count }} sign(s) in <code>config/vocabulary.json</code> have
-      <code>"verified": false</code>. Verify signs using the ISLRTC ISL dictionary
-      and a qualified ISL signer before treating any label as valid.
+    <div class="alert-banner reveal" role="alert">
+      <span class="alert-icon" aria-hidden="true">!</span>
+      <span><strong>Vocabulary needs review.</strong> {{ unverified_count }} sign(s) in <code>config/vocabulary.json</code> are unverified. Confirm each with the ISLRTC ISL dictionary and a qualified ISL signer.</span>
     </div>
     {% endif %}
 
-    <!-- Accessible two-tab navigation -->
-    <div class="tablist" role="tablist" aria-label="SYNORA Modes">
-      <button
-        id="tab-sign-to-text"
-        class="tab-btn active"
-        role="tab"
-        aria-selected="true"
-        aria-controls="panel-sign-to-text"
-        tabindex="0"
-        type="button"
-      >
-        Sign to Text/Speech
+    <div class="tablist reveal" role="tablist" aria-label="SYNORA Modes">
+      <button id="tab-sign-to-text" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-sign-to-text" tabindex="0" type="button">
+        <span class="tab-index">01</span> Sign to Text / Speech
       </button>
-      <button
-        id="tab-text-to-sign"
-        class="tab-btn"
-        role="tab"
-        aria-selected="false"
-        aria-controls="panel-text-to-sign"
-        tabindex="-1"
-        type="button"
-      >
-        Text to Sign
+      <button id="tab-text-to-sign" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-text-to-sign" tabindex="-1" type="button">
+        <span class="tab-index">02</span> Text to Sign
       </button>
     </div>
 
-    <!-- Tab 1: Sign to Text/Speech -->
-    <section
-      id="panel-sign-to-text"
-      class="tab-panel"
-      role="tabpanel"
-      aria-labelledby="tab-sign-to-text"
-    >
-      <h2>Sign to Text / Speech (Isolated Signs)</h2>
-
-      <div class="controls-row">
-        <button id="btn-start" class="action-btn primary" type="button">
-          Start Camera
-        </button>
-        <button id="btn-stop" class="action-btn secondary" type="button">
-          Stop Camera
-        </button>
-        <span id="stream-badge" class="status-badge">[STOPPED]</span>
-      </div>
-
-      <div class="video-box">
-        <img
-          id="video-feed"
-          src=""
-          alt="Local webcam preview with hand landmarks"
-        />
-        <p id="video-placeholder" class="placeholder-text">
-          Camera is stopped. Select <strong>Start Camera</strong> to begin local processing.
-        </p>
-      </div>
-
-      <div class="info-grid" aria-live="polite">
-        <div class="info-card">
-          <h3>Current Prediction</h3>
-          <p id="prediction-text" class="big-value">unknown / no sign</p>
-          <p id="confidence-text" class="meta-text">Confidence: 0% | Hands: 0/2 | FPS: 0.0</p>
+    <section id="panel-sign-to-text" class="tab-panel" role="tabpanel" aria-labelledby="tab-sign-to-text">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">YOUR CAMERA, YOUR DEVICE</p>
+          <h2>Sign to text &amp; speech</h2>
         </div>
-        <div class="info-card">
-          <h3>Audio Captions (All Spoken Output)</h3>
-          <p id="caption-text" class="big-value">No audio spoken yet.</p>
-          <p id="voice-text" class="meta-text">Voice mode: Not started</p>
-        </div>
+        <span class="panel-count">LIVE STUDIO <span>·</span> 01</span>
       </div>
 
-      <p id="status-message" class="status-line" aria-live="polite">
-        Status: Camera stopped. Press Start Camera to begin.
-      </p>
+      <div class="sign-bento">
+        <article class="bento-card camera-card reveal">
+          <div class="card-heading">
+            <div><span class="card-kicker">CAMERA STUDIO</span><h3>Make a sign</h3></div>
+            <span id="stream-badge" class="status-badge"><i class="status-dot"></i><span id="stream-badge-text">STOPPED</span></span>
+          </div>
+          <div class="controls-row">
+            <button id="btn-start" class="action-btn primary" type="button"><span class="button-pulse"></span>Start camera</button>
+            <button id="btn-stop" class="action-btn secondary" type="button">Stop</button>
+          </div>
+          <div class="video-box">
+            <img id="video-feed" alt="Local webcam preview with hand landmarks" />
+            <div id="video-placeholder" class="placeholder-text">
+              <span class="camera-mark" aria-hidden="true"><span></span></span>
+              <strong>Your camera preview lives here</strong>
+              <span>Select <b>Start camera</b> when you’re ready. Frames stay on this device.</span>
+            </div>
+          </div>
+          <p id="status-message" class="status-line" aria-live="polite">Camera stopped. Press Start Camera to begin.</p>
+        </article>
+
+        <div class="output-stack">
+          <article class="bento-card info-card prediction-card reveal">
+            <div class="card-heading">
+              <div><span class="card-kicker">LIVE RECOGNITION</span><h3>Current prediction</h3></div>
+              <span class="mini-spark" aria-hidden="true">✳</span>
+            </div>
+            <p id="prediction-text" class="big-value">unknown / no sign</p>
+            <p id="confidence-text" class="meta-text">Confidence: 0% | Hands: 0/2 | FPS: 0.0</p>
+          </article>
+          <article class="bento-card info-card speech-card reveal">
+            <div class="card-heading">
+              <div><span class="card-kicker">OFFLINE AUDIO</span><h3>Spoken caption</h3></div>
+              <span class="sound-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            </div>
+            <p id="caption-text" class="big-value">No audio spoken yet.</p>
+            <p id="voice-text" class="meta-text">Voice mode: Not started</p>
+          </article>
+          <div class="privacy-card reveal"><span class="privacy-lock" aria-hidden="true">✳</span><span><strong>Nothing leaves your device.</strong><small>Video, landmarks, and speech stay local.</small></span></div>
+        </div>
+      </div>
     </section>
 
-    <!-- Tab 2: Text to Sign -->
-    <section
-      id="panel-text-to-sign"
-      class="tab-panel"
-      role="tabpanel"
-      aria-labelledby="tab-text-to-sign"
-      hidden
-    >
-      <h2>Text to Sign (Word Lookup)</h2>
-
-      <div class="note-box">
-        <strong>[IMPORTANT NOTE]</strong> {{ lookup_disclaimer }}
-      </div>
-
-      <form id="lookup-form" class="lookup-form">
-        <label for="lookup-input">Type a word or phrase to look up:</label>
-        <div class="lookup-row">
-          <input
-            id="lookup-input"
-            name="text"
-            type="text"
-            placeholder="Example: SIGN_01 hello SIGN_11"
-            autocomplete="off"
-          />
-          <button class="action-btn primary" type="submit">Look Up</button>
+    <section id="panel-text-to-sign" class="tab-panel" role="tabpanel" aria-labelledby="tab-text-to-sign" hidden>
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">A SMALL, GROWING DICTIONARY</p>
+          <h2>Explore the word library</h2>
         </div>
-      </form>
-
-      <div id="lookup-results" class="results-list" aria-live="polite">
-        <p class="meta-text">Enter words above and press <strong>Look Up</strong>.</p>
+        <span class="panel-count">WORD LOOKUP <span>·</span> 02</span>
+      </div>
+      <div class="lookup-bento">
+        <article class="bento-card lookup-query reveal">
+          <span class="card-kicker">FIND A SIGN</span>
+          <h3>What would you like to say?</h3>
+          <p class="meta-text">Look up words listed in the local vocabulary. Missing words are never guessed.</p>
+          <form id="lookup-form" class="lookup-form">
+            <label for="lookup-input">Type a word or short phrase</label>
+            <div class="lookup-row">
+              <input id="lookup-input" name="text" type="text" placeholder="Try: hello, water, you" autocomplete="off" />
+              <button class="action-btn primary" type="submit">Look up <span aria-hidden="true">↗</span></button>
+            </div>
+          </form>
+          <div class="note-box"><span class="alert-icon" aria-hidden="true">i</span><span>{{ lookup_disclaimer }}</span></div>
+        </article>
+        <article class="bento-card lookup-results-card reveal">
+          <div class="card-heading"><div><span class="card-kicker">YOUR RESULTS</span><h3>Sign references</h3></div><span class="result-spark" aria-hidden="true">✳</span></div>
+          <div id="lookup-results" class="results-list" aria-live="polite">
+            <p class="empty-results"><span aria-hidden="true">↳</span> Your matching sign references will appear here.</p>
+          </div>
+        </article>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>
-      <strong>[PRIVACY NOTICE]</strong> SYNORA runs strictly on <code>localhost (127.0.0.1)</code>.
-      Webcam frames, hand landmarks, and speech are processed locally on your laptop CPU.
-      No video, images, or audio are sent to any cloud server or paid API.
-    </p>
+    <span class="footer-brand">SYNORA<span>®</span></span>
+    <p><strong>Privacy first.</strong> Webcam frames, hand landmarks, and speech are processed locally. No cloud uploads. <span>Prototype scope: isolated signs, not full ISL translation.</span></p>
   </footer>
 
   <script src="{{ url_for('static', filename='js/app.js') }}"></script>

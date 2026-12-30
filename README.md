@@ -3,7 +3,7 @@
 **SYNORA** is a beginner-friendly, CPU-only prototype for **isolated Indian Sign Language (ISL) sign recognition**, offline text-to-speech, and vocabulary-based word lookup — built with free and open-source Python tools.
 
 > **Honest Scope:** SYNORA recognises **isolated signs** one at a time. It is **NOT** full ISL sentence translation.
-> **Vocabulary Warning:** `config/vocabulary.json` ships with unverified placeholder labels (`SIGN_01`–`SIGN_15`, `"verified": false`). Replace them using the official **ISLRTC ISL dictionary** and have a **qualified ISL signer** verify each sign before treating any output as valid.
+> **Vocabulary Warning:** `config/vocabulary.json` contains 17 unverified entries (`"verified": false`). Candidate dynamic labels include `THANK_YOU`, `PLEASE`, `SORRY`, `GOODBYE` and `HELP`. Confirm every sign using the official **ISLRTC ISL dictionary** and a **qualified ISL signer** before treating any output as valid.
 
 ---
 
